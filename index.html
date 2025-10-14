@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة بدرة - طريقك لاحتراف الذكاء الاصطناعي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0fceff;
+            --accent2: #ff2e63;
+            --light: #e6f7ff;
+            --dark: #0d0d1a;
+            --neon: #00ffcc;
+            --whatsapp: #25D366;
+            --phone: #34B7F1;
+            --success: #00C851;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* AI Background Animation */
+        .ai-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(15, 206, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 46, 99, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 204, 0.05) 0%, transparent 50%);
+            animation: backgroundPulse 8s ease-in-out infinite;
+        }
+
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+
+        .node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--neon);
+            border-radius: 50%;
+            animation: nodePulse 3s infinite;
+        }
+
+        .connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: connectionFlow 4s linear infinite;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 10px var(--neon);
+            }
+            50% { 
+                transform: scale(1.5);
+                box-shadow: 0 0 20px var(--neon);
+            }
+        }
+
+        @keyframes connectionFlow {
+            0% { opacity: 0; transform: translateX(-100px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(100px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 206, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            background: rgba(13, 13, 26, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Styles - UPDATED */
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-brain {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff0080, #00ffcc, #0066ff, #ff2e63);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGradient 3s ease infinite, brainPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.5));
+        }
+
+        .logo-text {
+            position: relative;
+            font-weight: 800;
+            font-size: 2.5rem;
+        }
+
+        .platform-name {
+            background: linear-gradient(
+                45deg,
+                #ff0080,
+                #00ffcc,
+                #0066ff,
+                #ff2e63,
+                #ff0080
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, textGlow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 0, 128, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .platform-name::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            border-radius: 10px;
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        .badra-text {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(15, 206, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .badra-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: linePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoGradient {
+            0% {
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+            25% {
+                background-position: 50% 100%;
+                transform: rotate(5deg);
+            }
+            50% {
+                background-position: 100% 50%;
+                transform: rotate(0deg);
+            }
+            75% {
+                background-position: 50% 0%;
+                transform: rotate(-5deg);
+            }
+            100% {
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes brainPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.5));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px rgba(255, 0, 128, 0.7));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+                text-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+            }
+            25% {
+                background-position: 50% 100%;
+                text-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+            }
+            50% {
+                background-position: 100% 50%;
+                text-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+            }
+            75% {
+                background-position: 50% 0%;
+                text-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
+            }
+            100% {
+                background-position: 0% 50%;
+                text-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+            }
+        }
+
+        @keyframes textGlow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.5));
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes linePulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scaleX(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(15, 206, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: var(--primary);
+            z-index: 2000;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            background: rgba(15, 206, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--neon), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: titleGlow 3s ease-in-out infinite, fadeInUp 1s ease 0.5s forwards;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(15, 206, 255, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(0, 255, 204, 0.8); }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.7s forwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 35px;
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(15, 206, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(15, 206, 255, 0.5);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(15, 206, 255, 0.1);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 206, 255, 0.1);
+            transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-card.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section-title.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .course-card {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 206, 255, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .course-card.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(15, 206, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .course-card:hover::before {
+            left: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(15, 206, 255, 0.2);
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .course-card .level {
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Videos Section */
+        .videos {
+            padding: 100px 0;
+            background: rgba(22, 33, 62, 0.6);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 206, 255, 0.2);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .video-card.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(15, 206, 255, 0.3);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(15, 206, 255, 0.1), transparent);
+            animation: shine 2s ease-in-out infinite;
+        }
+
+        .video-locked {
+            font-size: 3rem;
+            color: var(--accent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .video-unlock-btn {
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(15, 206, 255, 0.4);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: none;
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            line-height: 1.4;
+        }
+
+        .video-description {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .video-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            justify-content: center;
+            min-width: 140px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .video-button.details {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .video-button.details:hover {
+            background: rgba(15, 206, 255, 0.1);
+        }
+
+        .video-button.enroll {
+            background: linear-gradient(45deg, var(--success), #00E676);
+            box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3);
+        }
+
+        .video-button.enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 81, 0.4);
+        }
+
+        .playlist-badge {
+            background: linear-gradient(45deg, var(--accent2), #ff6b9d);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        /* Password Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--accent);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent2);
+        }
+
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .password-input {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(15, 206, 255, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(15, 206, 255, 0.3);
+        }
+
+        .password-submit {
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            color: var(--dark);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .password-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 206, 255, 0.4);
+        }
+
+        .password-error {
+            color: var(--accent2);
+            font-size: 0.9rem;
+            margin-top: -1rem;
+            display: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            justify-content: center;
+            min-width: 140px;
+        }
+
+        .modal-button.close {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .modal-button.close:hover {
+            background: rgba(15, 206, 255, 0.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 206, 255, 0.2);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(15, 206, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: rgba(26, 26, 46, 0.8);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 206, 255, 0.2);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-card.animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .contact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card.whatsapp .contact-icon {
+            color: var(--whatsapp);
+        }
+
+        .contact-card.phone .contact-icon {
+            color: var(--phone);
+        }
+
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-button.phone {
+            background: var(--phone);
+        }
+
+        .contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(13, 13, 26, 0.95);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(15, 206, 255, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer-logo .platform-name {
+            font-size: 1.8rem;
+        }
+
+        .footer-logo .badra-text {
+            font-size: 1.8rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(15, 206, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(100px, 0) rotate(180deg);
+            }
+            75% {
+                transform: translate(50px, -50px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Loading Animation */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--neon));
+            z-index: 9999;
+            transition: width 0.3s;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--accent), var(--neon));
+            color: var(--dark);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(15, 206, 255, 0.4);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 206, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .nav-links {
+                gap: 2rem;
+            }
+            
+            .course-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-actions {
+                flex-direction: column;
+            }
+            
+            .video-button {
+                min-width: 100%;
+            }
+            
+            .modal-content {
+                padding: 2rem;
+                width: 95%;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .logo-brain {
+                font-size: 2rem;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .course-card {
+                padding: 2rem;
+            }
+            
+            .video-card {
+                padding: 1.5rem;
+            }
+            
+            .feature-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .logo-brain {
+                font-size: 1.8rem;
+            }
+            
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 15px 25px;
+                font-size: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.6rem;
+            }
+            
+            .logo-brain {
+                font-size: 1.6rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AI Background -->
+    <div class="ai-background">
+        <div class="neural-network" id="neuralNetwork"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🔒 فتح الفيديوهات</h2>
+                <button class="close-modal" id="closePasswordModal">&times;</button>
+            </div>
+            <form class="password-form" id="passwordForm">
+                <p>أدخل الرقم السري لمشاهدة الفيديوهات</p>
+                <input type="password" class="password-input" id="passwordInput" placeholder="أدخل الرقم السري هنا..." required>
+                <p class="password-error" id="passwordError">الرقم السري غير صحيح!</p>
+                <button type="submit" class="password-submit">فتح الفيديوهات</button>
+            </form>
+            <div class="modal-actions">
+                <button class="modal-button close" id="closePasswordBtn">
+                    <i class="fas fa-times"></i>
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalCourseTitle">تفاصيل الكورس</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="modalCourseContent">
+                <!-- سيتم تعبئة المحتوى هنا بالجافاسكريبت -->
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/201016731179?text=مرحباً، أريد الاشتراك في الكورس المذكور على منصة بدرة" 
+                   class="modal-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    اشتراك عبر واتساب
+                </a>
+                <button class="modal-button close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain logo-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="platform-name">منصة</span>
+                        <span class="badra-text">بدرة</span>
+                    </div>
+                </div>
+            </div>
+            <button class="close-modal" id="closeMobileNav">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="#courses"><i class="fas fa-graduation-cap"></i> المسارات</a></li>
+            <li><a href="#videos"><i class="fas fa-play-circle"></i> الفيديوهات</a></li>
+            <li><a href="#features"><i class="fas fa-star"></i> المميزات</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i class="fas fa-brain logo-brain"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="platform-name">منصة</span>
+                            <span class="badra-text">بدرة</span>
+                        </div>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#courses"><i class="fas fa-graduation-cap"></i> المسارات</a></li>
+                    <li><a href="#videos"><i class="fas fa-play-circle"></i> الفيديوهات</a></li>
+                    <li><a href="#features"><i class="fas fa-star"></i> المميزات</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>طريقك لاحتراف الذكاء الاصطناعي</h1>
+                <p>انطلق في رحلة التعلم من الصفر إلى الاحتراف مع أفضل الخبراء في مجال الذكاء الاصطناعي وتعلم الآلة. احصل على شهادة معتمدة وانضم إلى مجتمع المطورين المحترفين.</p>
+                <div class="cta-buttons">
+                    <a href="#courses" class="cta-button">
+                        <i class="fas fa-rocket"></i>
+                        ابدأ رحلتك الآن
+                    </a>
+                    <a href="#videos" class="cta-button secondary">
+                        <i class="fas fa-play"></i>
+                        شاهد الفيديوهات
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">طالب مسجل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">ساعة تعليمية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">معدل الرضا</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">دعم فني</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">مسارات التعلم الشاملة</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <span class="level">مبتدئ</span>
+                    <h3>أساسيات الذكاء الاصطناعي</h3>
+                    <p>تعلم المفاهيم الأساسية والتطبيقات العملية الأولى في عالم الذكاء الاصطناعي مع مشاريع عملية</p>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <span class="level">متوسط</span>
+                    <h3>تعلم الآلة Machine Learning</h3>
+                    <p>إتقان خوارزميات التعلم الآلي والتطبيقات العملية باستخدام Python ومكتبات الذكاء الاصطناعي</p>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <span class="level">متقدم</span>
+                    <h3>الشبكات العصبية والتعلم العميق</h3>
+                    <p>الغوص في عالم الشبكات العصبية والذكاء الاصطناعي المتقدم مع TensorFlow و PyTorch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">أحدث الفيديوهات التعليمية</h2>
+            <div class="video-grid">
+                <!-- فيديو أساسيات الذكاء الاصطناعي -->
+                <div class="video-card">
+                    <div class="video-placeholder" id="videoPlaceholder1">
+                        <i class="fas fa-lock video-locked"></i>
+                        <p>هذا الفيديو محمي برقم سري</p>
+                        <button class="video-unlock-btn" onclick="showPasswordModal()">
+                            <i class="fas fa-key"></i>
+                            إدخال الرقم السري
+                        </button>
+                    </div>
+                    <iframe 
+                        src="" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        style="display: none;"
+                        id="video1">
+                    </iframe>
+                    <h3 class="video-title">
+                        أساسيات الذكاء الاصطناعي - البداية الصحيحة
+                    </h3>
+                    <p class="video-description">تعرف على المفاهيم الأساسية للذكاء الاصطناعي وتطبيقاته في الحياة العملية مع أمثلة عملية</p>
+                    <div class="video-actions">
+                        <button class="video-button details" onclick="showCourseDetails('ai-basics')">
+                            <i class="fas fa-info-circle"></i>
+                            تفاصيل الكورس
+                        </button>
+                        <a href="https://wa.me/201016731179?text=مرحباً، أريد الاشتراك في كورس أساسيات الذكاء الاصطناعي" 
+                           class="video-button enroll" target="_blank">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتراك
+                        </a>
+                    </div>
+                </div>
+
+                <!-- سلسلة بايثون للذكاء الاصطناعي -->
+                <div class="video-card">
+                    <div class="video-placeholder" id="videoPlaceholder2">
+                        <i class="fas fa-lock video-locked"></i>
+                        <p>هذا الفيديو محمي برقم سري</p>
+                        <button class="video-unlock-btn" onclick="showPasswordModal()">
+                            <i class="fas fa-key"></i>
+                            إدخال الرقم السري
+                        </button>
+                    </div>
+                    <iframe 
+                        src="" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        style="display: none;"
+                        id="video2">
+                    </iframe>
+                    <h3 class="video-title">
+                        <span class="playlist-badge">سلسلة</span>
+                        أساسيات بايثون للذكاء الاصطناعي
+                    </h3>
+                    <p class="video-description">سلسلة متكاملة لتعلم لغة Python المطلوبة للذكاء الاصطناعي من الصفر حتى الاحتراف</p>
+                    <div class="video-actions">
+                        <button class="video-button details" onclick="showCourseDetails('python-ai')">
+                            <i class="fas fa-info-circle"></i>
+                            تفاصيل الكورس
+                        </button>
+                        <a href="https://wa.me/201016731179?text=مرحباً، أريد الاشتراك في كورس بايثون للذكاء الاصطناعي" 
+                           class="video-button enroll" target="_blank">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتراك
+                        </a>
+                    </div>
+                </div>
+
+                <!-- روبوت n8n -->
+                <div class="video-card">
+                    <div class="video-placeholder" id="videoPlaceholder3">
+                        <i class="fas fa-lock video-locked"></i>
+                        <p>هذا الفيديو محمي برقم سري</p>
+                        <button class="video-unlock-btn" onclick="showPasswordModal()">
+                            <i class="fas fa-key"></i>
+                            إدخال الرقم السري
+                        </button>
+                    </div>
+                    <iframe 
+                        src="" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        style="display: none;"
+                        id="video3">
+                    </iframe>
+                    <h3 class="video-title">
+                        <span class="playlist-badge">جديد</span>
+                        روبوت مجاني لإنشاء الفيديوهات على يوتيوب - n8n
+                    </h3>
+                    <p class="video-description">تعلم كيفية بناء روبوت تلقائي لإنشاء ونشر الفيديوهات على يوتيوب باستخدام n8n</p>
+                    <div class="video-actions">
+                        <button class="video-button details" onclick="showCourseDetails('n8n-robot')">
+                            <i class="fas fa-info-circle"></i>
+                            تفاصيل الكورس
+                        </button>
+                        <a href="https://wa.me/201016731179?text=مرحباً، أريد الاشتراك في كورس روبوت n8n لإنشاء الفيديوهات" 
+                           class="video-button enroll" target="_blank">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتراك
+                        </a>
+                    </div>
+                </div>
+
+                <!-- سلسلة تعلم الآلة للمبتدئين -->
+                <div class="video-card">
+                    <div class="video-placeholder" id="videoPlaceholder4">
+                        <i class="fas fa-lock video-locked"></i>
+                        <p>هذا الفيديو محمي برقم سري</p>
+                        <button class="video-unlock-btn" onclick="showPasswordModal()">
+                            <i class="fas fa-key"></i>
+                            إدخال الرقم السري
+                        </button>
+                    </div>
+                    <iframe 
+                        src="" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        style="display: none;"
+                        id="video4">
+                    </iframe>
+                    <h3 class="video-title">
+                        <span class="playlist-badge">سلسلة</span>
+                        تعلم الآلة للمبتدئين - Machine Learning
+                    </h3>
+                    <p class="video-description">سلسلة شاملة لتعلم أساسيات تعلم الآلة من الصفر حتى الاحتراف مع تطبيقات عملية</p>
+                    <div class="video-actions">
+                        <button class="video-button details" onclick="showCourseDetails('ml-basics')">
+                            <i class="fas fa-info-circle"></i>
+                            تفاصيل الكورس
+                        </button>
+                        <a href="https://wa.me/201016731179?text=مرحباً، أريد الاشتراك في كورس تعلم الآلة للمبتدئين" 
+                           class="video-button enroll" target="_blank">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتراك
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار منصة بدرة؟</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>خبراء متخصصون</h3>
+                    <p>تعلم من أفضل الخبراء في مجال الذكاء الاصطناعي مع سنوات من الخبرة العملية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تعلم عملي</h3>
+                    <p>مشاريع عملية تطبيقية تناسب سوق العمل وتواكب أحدث التقنيات</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>مجتمع تفاعلي</h3>
+                    <p>انضم إلى مجتمع من المتعلمين والخبراء وشارك في المناقشات والمشاريع</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تعلم في أي وقت</h3>
+                    <p>ادرس في الوقت الذي يناسبك من أي مكان ومن أي جهاز</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-grid">
+                <div class="contact-card whatsapp">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>واتساب</h3>
+                    <p>تواصل معنا مباشرة عبر الواتساب للحصول على استشارة مجانية</p>
+                    <a href="https://wa.me/201016731179" class="contact-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        ابدأ المحادثة
+                    </a>
+                </div>
+                <div class="contact-card phone">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>اتصال هاتفي</h3>
+                    <p>اتصل بنا مباشرة للاستفسار عن الكورسات والاشتراكات</p>
+                    <a href="tel:01016731179" class="contact-button phone">
+                        <i class="fas fa-phone-alt"></i>
+                        اتصل الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="platform-name">منصة</span>
+                        <span class="badra-text">بدرة</span>
+                    </div>
+                    <p>طريقك لاحتراف الذكاء الاصطناعي من الصفر إلى الاحتراف</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <div class="footer-links">
+                        <a href="#home">الرئيسية</a>
+                        <a href="#courses">المسارات</a>
+                        <a href="#videos">الفيديوهات</a>
+                        <a href="#features">المميزات</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p>البريد الإلكتروني: info@badra.ai</p>
+                    <p>الهاتف: 01016731179+</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">الشروط والأحكام</a>
+                <a href="#contact">اتصل بنا</a>
+                <a href="#">الأسئلة الشائعة</a>
+            </div>
+            <p>© 2024 منصة بدرة - طريقك لاحتراف الذكاء الاصطناعي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات تفاصيل الكورسات
+        const courseDetails = {
+            'ai-basics': {
+                title: 'أساسيات الذكاء الاصطناعي',
+                content: `
+                    <h3>وصف الكورس:</h3>
+                    <p>هذا الكورس يمثل البوابة المثالية للدخول إلى عالم الذكاء الاصطناعي. ستتعلم المفاهيم الأساسية والأسس النظرية والتطبيقات العملية.</p>
+                    
+                    <h3>المحتوى التعليمي:</h3>
+                    <ul class="course-details-list">
+                        <li>مقدمة شاملة عن الذكاء الاصطناعي وتاريخه</li>
+                        <li>الفرق بين الذكاء الاصطناعي، تعلم الآلة، والتعلم العميق</li>
+                        <li>أنواع الذكاء الاصطناعي وتطبيقاته العملية</li>
+                        <li>أساسيات البرمجة للذكاء الاصطناعي</li>
+                        <li>مشاريع عملية تطبيقية</li>
+                        <li>أخلاقيات الذكاء الاصطناعي</li>
+                        <li>مستقبل الذكاء الاصطناعي</li>
+                    </ul>
+                    
+                    <h3>مدة الكورس:</h3>
+                    <p>4 أسابيع - 20 ساعة تدريبية</p>
+                    
+                    <h3>السعر:</h3>
+                    <p>500 جنيه مصري</p>
+                `
+            },
+            'python-ai': {
+                title: 'بايثون للذكاء الاصطناعي',
+                content: `
+                    <h3>وصف الكورس:</h3>
+                    <p>إتقان لغة Python مع التركيز على تطبيقات الذكاء الاصطناعي. الكورس الشامل لتعلم البرمجة الموجهة للذكاء الاصطناعي.</p>
+                    
+                    <h3>المحتوى التعليمي:</h3>
+                    <ul class="course-details-list">
+                        <li>أساسيات لغة Python للمبتدئين</li>
+                        <li>هياكل البيانات في Python</li>
+                        <li>مكتبات الذكاء الاصطناعي (NumPy, Pandas)</li>
+                        <li>معالجة البيانات وتحليلها</li>
+                        <li>البرمجة الكائنية OOP</li>
+                        <li>مشاريع عملية في تحليل البيانات</li>
+                        <li>التجهيز لتعلم الآلة</li>
+                    </ul>
+                    
+                    <h3>مدة الكورس:</h3>
+                    <p>6 أسابيع - 30 ساعة تدريبية</p>
+                    
+                    <h3>السعر:</h3>
+                    <p>750 جنيه مصري</p>
+                `
+            },
+            'n8n-robot': {
+                title: 'روبوت n8n لإنشاء الفيديوهات',
+                content: `
+                    <h3>وصف الكورس:</h3>
+                    <p>تعلم كيفية بناء روبوت تلقائي لإنشاء ونشر الفيديوهات على يوتيوب باستخدام منصة n8n المجانية.</p>
+                    
+                    <h3>المحتوى التعليمي:</h3>
+                    <ul class="course-details-list">
+                        <li>مقدمة عن الأتمتة ومنصة n8n</li>
+                        <li>إعداد البيئة والتسجيل في n8n</li>
+                        <li>بناء أول Workflow تلقائي</li>
+                        <li>دمج APIs مختلفة</li>
+                        <li>إنشاء محتوى فيديو تلقائي</li>
+                        <li>النشر التلقائي على يوتيوب</li>
+                        <li>إعدادات الجدولة والتكرار</li>
+                        <li>مشروع نهائي: قناة يوتيوب آلية</li>
+                    </ul>
+                    
+                    <h3>مدة الكورس:</h3>
+                    <p>3 أسابيع - 15 ساعة تدريبية</p>
+                    
+                    <h3>السعر:</h3>
+                    <p>400 جنيه مصري</p>
+                `
+            },
+            'ml-basics': {
+                title: 'تعلم الآلة للمبتدئين',
+                content: `
+                    <h3>وصف الكورس:</h3>
+                    <p>البداية الصحيحة في عالم تعلم الآلة. تعلم الخوارزميات الأساسية والتطبيقات العملية باستخدام Python.</p>
+                    
+                    <h3>المحتوى التعليمي:</h3>
+                    <ul class="course-details-list">
+                        <li>مقدمة في تعلم الآلة وأنواعه</li>
+                        <li>الانحدار الخطي واللوجستي</li>
+                        <li>خوارزميات التصنيف (KNN, SVM)</li>
+                        <li>شجرة القرار والغابات العشوائية</li>
+                        <li>التجميع (Clustering) باستخدام K-Means</li>
+                        <li>تقييم النماذج وتحسينها</li>
+                        <li>مشاريع عملية في التنبؤ والتصنيف</li>
+                        <li>التجهيز للتعلم العميق</li>
+                    </ul>
+                    
+                    <h3>مدة الكورس:</h3>
+                    <p>8 أسابيع - 40 ساعة تدريبية</p>
+                    
+                    <h3>السعر:</h3>
+                    <p>900 جنيه مصري</p>
+                `
+            }
+        };
+
+        // الرقم السري الصحيح
+        const CORRECT_PASSWORD = "01002471714";
+        let videosUnlocked = false;
+
+        // عناصر DOM
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordError = document.getElementById('passwordError');
+        const closePasswordModal = document.getElementById('closePasswordModal');
+        const closePasswordBtn = document.getElementById('closePasswordBtn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const closeMobileNav = document.getElementById('closeMobileNav');
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        const mainHeader = document.getElementById('mainHeader');
+
+        // روابط الفيديوهات الحقيقية
+        const videoUrls = [
+            "https://www.youtube.com/embed/61yz7sVvQgs",
+            "https://www.youtube.com/embed/kFmDaYDVOZs",
+            "https://www.youtube.com/embed/ICXJxn2mv08",
+            "https://www.youtube.com/embed/95RhuC30R5U"
+        ];
+
+        // إنشاء العناصر العائمة
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const elementsCount = 15;
+            
+            for (let i = 0; i < elementsCount; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                
+                // أحجام وألوان عشوائية
+                const size = Math.random() * 60 + 20;
+                const opacity = Math.random() * 0.3 + 0.1;
+                const color = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${opacity})`;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.background = color;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 15}s`;
+                element.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                container.appendChild(element);
+            }
+        }
+
+        // إظهار/إخفاء القائمة المتنقلة
+        function toggleMobileMenu() {
+            mobileNav.classList.toggle('active');
+            mobileNavOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // إغلاق القائمة المتنقلة عند النقر على رابط
+        function closeMobileMenuOnLinkClick() {
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        }
+
+        // التحقق من ظهور العناصر عند التمرير
+        function checkScrollAnimation() {
+            const elements = document.querySelectorAll('.section-title, .stat-card, .course-card, .video-card, .feature-card, .contact-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // التحكم في زر العودة للأعلى
+        function toggleScrollToTopButton() {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // تأثير التمرير على الهيدر
+        function handleHeaderScroll() {
+            if (window.scrollY > 100) {
+                mainHeader.classList.add('header-scrolled');
+            } else {
+                mainHeader.classList.remove('header-scrolled');
+            }
+        }
+
+        // عرض نافذة إدخال الرقم السري
+        function showPasswordModal() {
+            passwordModal.style.display = 'block';
+            passwordInput.value = '';
+            passwordError.style.display = 'none';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة الرقم السري
+        function closePasswordModalFunc() {
+            passwordModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // التحقق من الرقم السري
+        function checkPassword(e) {
+            e.preventDefault();
+            
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                videosUnlocked = true;
+                unlockAllVideos();
+                closePasswordModalFunc();
+                showSuccessMessage();
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // تأثير اهتزاز عند الخطأ
+                passwordInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // فتح جميع الفيديوهات
+        function unlockAllVideos() {
+            for (let i = 1; i <= 4; i++) {
+                const placeholder = document.getElementById(`videoPlaceholder${i}`);
+                const video = document.getElementById(`video${i}`);
+                
+                if (placeholder && video) {
+                    placeholder.style.display = 'none';
+                    video.style.display = 'block';
+                    video.src = videoUrls[i-1] + '?autoplay=0';
+                }
+            }
+        }
+
+        // عرض رسالة نجاح
+        function showSuccessMessage() {
+            const successMsg = document.createElement('div');
+            successMsg.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--success);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideDown 0.5s ease-out;
+            `;
+            successMsg.innerHTML = '✅ تم فتح الفيديوهات بنجاح!';
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.remove();
+            }, 3000);
+        }
+
+        // دالة عرض تفاصيل الكورس
+        function showCourseDetails(courseId) {
+            const modal = document.getElementById('courseModal');
+            const title = document.getElementById('modalCourseTitle');
+            const content = document.getElementById('modalCourseContent');
+            
+            if (courseDetails[courseId]) {
+                title.textContent = courseDetails[courseId].title;
+                content.innerHTML = courseDetails[courseId].content;
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            const modal = document.getElementById('courseModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // إنشاء شبكة neural network
+        function createNeuralNetwork() {
+            const container = document.getElementById('neuralNetwork');
+            const nodes = 50;
+            const connections = 80;
+
+            for (let i = 0; i < nodes; i++) {
+                const node = document.createElement('div');
+                node.className = 'node';
+                node.style.left = Math.random() * 100 + '%';
+                node.style.top = Math.random() * 100 + '%';
+                node.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(node);
+            }
+
+            for (let i = 0; i < connections; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'connection';
+                connection.style.left = Math.random() * 100 + '%';
+                connection.style.top = Math.random() * 100 + '%';
+                connection.style.width = Math.random() * 200 + 100 + 'px';
+                connection.style.transform = `rotate(${Math.random() * 360}deg)`;
+                connection.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(connection);
+            }
+        }
+
+        // التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createNeuralNetwork();
+            createFloatingElements();
+            
+            // إعداد event listeners لنظام الحماية
+            passwordForm.addEventListener('submit', checkPassword);
+            closePasswordModal.addEventListener('click', closePasswordModalFunc);
+            closePasswordBtn.addEventListener('click', closePasswordModalFunc);
+            
+            // إعداد event listeners للمودال
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            
+            // إعداد event listeners للقائمة المتنقلة
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            closeMobileNav.addEventListener('click', toggleMobileMenu);
+            mobileNavOverlay.addEventListener('click', toggleMobileMenu);
+            closeMobileMenuOnLinkClick();
+            
+            // إعداد event listeners للتمرير
+            scrollToTopBtn.addEventListener('click', scrollToTop);
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            document.getElementById('passwordModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePasswordModalFunc();
+                }
+            });
+            
+            document.getElementById('courseModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // التحقق من ظهور العنوانات عند التمرير
+            window.addEventListener('scroll', function() {
+                checkScrollAnimation();
+                toggleScrollToTopButton();
+                handleHeaderScroll();
+                
+                // شريط التقدم
+                const loadingBar = document.getElementById('loadingBar');
+                const winHeight = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+                const scrollTop = window.pageYOffset;
+                const trackLength = docHeight - winHeight;
+                const progress = Math.floor((scrollTop / trackLength) * 100);
+                loadingBar.style.width = progress + '%';
+            });
+
+            // تشغيل التحقق الأولي للأنيميشنات
+            checkScrollAnimation();
+        });
+
+        // إضافة keyframe للاهتزاز
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+            @keyframes slideDown {
+                from { transform: translate(-50%, -50px); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
